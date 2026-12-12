@@ -196,6 +196,22 @@
             .hero-card { padding: 24px; }
         }
 
+        .lang-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .72); }
+        .lang-switch button { border: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .85rem; color: var(--ink-soft); background: transparent; padding: 6px 12px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
+        .lang-switch button.active { background: linear-gradient(135deg, var(--pink), var(--yellow)); color: var(--ink); box-shadow: 0 4px 10px rgba(61, 43, 45, .12); }
+
+        .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .video-card { border-radius: 22px; overflow: hidden; background: rgba(255, 255, 255, .82); border: 1px solid rgba(61, 43, 45, .08); box-shadow: var(--shadow); }
+        .video-frame { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--pink), var(--yellow), var(--blue)); display: grid; place-items: center; }
+        .video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video-play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .85); box-shadow: 0 10px 22px rgba(61, 43, 45, .18); color: var(--ink); font-size: 1.5rem; padding-left: 4px; }
+        .video-soon { position: absolute; top: 12px; left: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .video-body { padding: 14px 16px 16px; }
+        .video-body h3 { margin: 0 0 6px; font-size: 1.1rem; }
+        .video-body p { margin: 0; color: var(--ink-soft); line-height: 1.6; font-size: .92rem; }
+        @media (max-width: 980px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+
         .gal-overlay { position: fixed; inset: 0; z-index: 150; overflow-y: auto; overflow-x: hidden; display: none;
             background: radial-gradient(circle at top left, rgba(255, 209, 220, 0.86), transparent 22%),
                 radial-gradient(circle at 85% 10%, rgba(174, 198, 207, 0.82), transparent 20%),
@@ -229,7 +245,7 @@
             <div class="loader-layer two"></div>
             <div class="loader-layer three"></div>
         </div>
-        <div class="loader-text">Baking sweetness…</div>
+        <div class="loader-text" data-i18n="loader">Baking sweetness…</div>
     </div>
 
     <div class="page-shell">
@@ -238,14 +254,19 @@
                 <img src="logo.jpg" alt="Sugar Magic logo" />
                 <div>
                     <h1>Sugar Magic</h1>
-                    <p>Boutique Desserts</p>
+                    <p data-i18n="brandTag">Boutique Desserts</p>
                 </div>
             </a>
             <div class="nav-links">
-                <a class="nav-link" href="gallery.html">Gallery</a>
-                <a class="nav-link" href="#rewards">Rewards</a>
-                <a class="nav-link" href="#learn">Learn</a>
-                <a class="nav-link" href="#contact">Contact</a>
+                <a class="nav-link" href="gallery.html" data-i18n="navGallery">Gallery</a>
+                <a class="nav-link" href="#rewards" data-i18n="navRewards">Rewards</a>
+                <a class="nav-link" href="#videos" data-i18n="navVideos">Video lessons</a>
+                <a class="nav-link" href="#learn" data-i18n="navLearn">Learn</a>
+                <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+            </div>
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" data-lang="bg">BG</button>
+                <button type="button" data-lang="en">EN</button>
             </div>
             <div class="contact-pill">
                 <a href="tel:+35988444916">+359 88 444 916</a>
@@ -255,19 +276,19 @@
 
         <section class="hero" id="top">
             <div class="hero-card">
-                <span class="eyebrow">Pastel bakes • cozy gatherings</span>
-                <h2>Sweet little works of art, baked to feel like coming home.</h2>
-                <p>From cloud-soft cakes to buttery pastries, Sugar Magic brings the charm of handmade desserts to
+                <span class="eyebrow" data-i18n="heroEyebrow">Pastel bakes • cozy gatherings</span>
+                <h2 data-i18n="heroTitle">Sweet little works of art, baked to feel like coming home.</h2>
+                <p data-i18n="heroText">From cloud-soft cakes to buttery pastries, Sugar Magic brings the charm of handmade desserts to
                     every celebration. Explore the gallery and get in touch to plan something special.</p>
                 <div class="hero-actions">
-                    <a class="primary-btn" href="#contact">Contact us</a>
+                    <a class="primary-btn" href="#contact" data-i18n="heroContact">Contact us</a>
                     <!-- Бутонът води към отделния файл gallery.html -->
-                    <a class="ghost-btn" href="gallery.html">See gallery</a>
+                    <a class="ghost-btn" href="gallery.html" data-i18n="heroGallery">See gallery</a>
                 </div>
                 <div class="hero-stats">
-                    <div class="stat"><strong>Fresh daily</strong><span>specials baked each morning</span></div>
-                    <div class="stat"><strong>Made with care</strong><span>hand-finished desserts</span></div>
-                    <div class="stat"><strong>For every occasion</strong><span>celebrations big and small</span></div>
+                    <div class="stat"><strong data-i18n="stat1t">Fresh daily</strong><span data-i18n="stat1d">specials baked each morning</span></div>
+                    <div class="stat"><strong data-i18n="stat2t">Made with care</strong><span data-i18n="stat2d">hand-finished desserts</span></div>
+                    <div class="stat"><strong data-i18n="stat3t">For every occasion</strong><span data-i18n="stat3d">celebrations big and small</span></div>
                 </div>
                 <div class="cake-build" aria-hidden="true">
                     <div class="cake-layer"></div>
@@ -302,11 +323,11 @@
         <section id="gallery">
             <div class="section-head">
                 <div>
-                    <span class="eyebrow">Gallery</span>
-                    <h2>Little details, big charm.</h2>
+                    <span class="eyebrow" data-i18n="galEyebrow">Gallery</span>
+                    <h2 data-i18n="galTitle">Little details, big charm.</h2>
                 </div>
                 <!-- Бутонът води към отделния файл gallery.html -->
-                <a class="ghost-btn" href="gallery.html">Open full gallery</a>
+                <a class="ghost-btn" href="gallery.html" data-i18n="galOpen">Open full gallery</a>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-card"><img src="snimki/19.jpg" alt="Cake display" /></div>
@@ -315,7 +336,7 @@
                 <div class="gallery-card gallery-card--more">
                     <img src="snimki/9.jpg" alt="Sweet celebration" />
                     <!-- Бутонът води към отделния файл gallery.html -->
-                    <a class="gallery-overlay" href="gallery.html">See more..</a>
+                    <a class="gallery-overlay" href="gallery.html" data-i18n="galMore">See more..</a>
                 </div>
             </div>
         </section>
@@ -323,8 +344,8 @@
         <section id="rewards">
             <div class="section-head">
                 <div>
-                    <span class="eyebrow">Achievements</span>
-                    <h2>Recognitions and rewards.</h2>
+                    <span class="eyebrow" data-i18n="rewEyebrow">Achievements</span>
+                    <h2 data-i18n="rewTitle">Recognitions and rewards.</h2>
                 </div>
             </div>
             <div class="gallery-grid">
@@ -338,71 +359,83 @@
         <section>
             <div class="section-head">
                 <div>
-                    <span class="eyebrow">Reviews</span>
-                    <h2>Neighbors, friends, and happy celebrations.</h2>
+                    <span class="eyebrow" data-i18n="revEyebrow">Reviews</span>
+                    <h2 data-i18n="revTitle">Neighbors, friends, and happy celebrations.</h2>
                 </div>
             </div>
             <div class="review-marquee" aria-label="Customer reviews">
                 <div class="review-track">
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“The cake looked like a dream and tasted even better. Every detail felt personal.”</p>
-                        <div class="reviewer">— Mira, Topolovgrad</div>
+                        <p data-i18n="rev1">“The cake looked like a dream and tasted even better. Every detail felt personal.”</p>
+                        <div class="reviewer" data-i18n="rev1n">— Mira, Topolovgrad</div>
                     </div>
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“The muffin bundle was adorable and so fresh. It felt like a tiny celebration in a box.”</p>
-                        <div class="reviewer">— Raina, Sofia</div>
+                        <p data-i18n="rev2">“The muffin bundle was adorable and so fresh. It felt like a tiny celebration in a box.”</p>
+                        <div class="reviewer" data-i18n="rev2n">— Raina, Sofia</div>
                     </div>
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“We ordered for a family brunch and everything arrived on time, beautifully wrapped, and full of flavor.”</p>
-                        <div class="reviewer">— Nikolay, Plovdiv</div>
+                        <p data-i18n="rev3">“We ordered for a family brunch and everything arrived on time, beautifully wrapped, and full of flavor.”</p>
+                        <div class="reviewer" data-i18n="rev3n">— Nikolay, Plovdiv</div>
                     </div>
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“The cake looked like a dream and tasted even better. Every detail felt personal.”</p>
-                        <div class="reviewer">— Mira, Topolovgrad</div>
+                        <p data-i18n="rev1">“The cake looked like a dream and tasted even better. Every detail felt personal.”</p>
+                        <div class="reviewer" data-i18n="rev1n">— Mira, Topolovgrad</div>
                     </div>
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“The muffin bundle was adorable and so fresh. It felt like a tiny celebration in a box.”</p>
-                        <div class="reviewer">— Raina, Sofia</div>
+                        <p data-i18n="rev2">“The muffin bundle was adorable and so fresh. It felt like a tiny celebration in a box.”</p>
+                        <div class="reviewer" data-i18n="rev2n">— Raina, Sofia</div>
                     </div>
                     <div class="review-card">
                         <div class="stars">★★★★★</div>
-                        <p>“We ordered for a family brunch and everything arrived on time, beautifully wrapped, and full of flavor.”</p>
-                        <div class="reviewer">— Nikolay, Plovdiv</div>
+                        <p data-i18n="rev3">“We ordered for a family brunch and everything arrived on time, beautifully wrapped, and full of flavor.”</p>
+                        <div class="reviewer" data-i18n="rev3n">— Nikolay, Plovdiv</div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <section id="videos">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow" data-i18n="vidEyebrow">Video lessons</span>
+                    <h2 data-i18n="vidTitle">Learn the magic, step by step.</h2>
+                </div>
+                <a class="ghost-btn" href="https://www.facebook.com/share/1di3h53kyh/" target="_blank"
+                    rel="noopener noreferrer" data-i18n="vidMore">More on Facebook</a>
+            </div>
+            <div class="video-grid" id="videoGrid"></div>
+        </section>
+
         <section id="learn">
             <div class="learn-card">
-                <span class="eyebrow">Learn • Create</span>
-                <h2>Искаш да научиш как да правиш магията?</h2>
-                <p>Присъедини се към нашата страница във Facebook и открий как се раждат сладките ни малки произведения на изкуството.</p>
+                <span class="eyebrow" data-i18n="learnEyebrow">Learn • Create</span>
+                <h2 data-i18n="learnTitle">Искаш да научиш как да правиш магията?</h2>
+                <p data-i18n="learnText">Присъедини се към нашата страница във Facebook и открий как се раждат сладките ни малки произведения на изкуството.</p>
                 <a class="primary-btn" href="https://www.facebook.com/share/1di3h53kyh/" target="_blank"
-                    rel="noopener noreferrer">Цъкни тук ✨</a>
+                    rel="noopener noreferrer" data-i18n="learnBtn">Цъкни тук ✨</a>
             </div>
         </section>
 
         <section id="contact">
             <div class="section-head">
                 <div>
-                    <span class="eyebrow">Visit us</span>
-                    <h2>Come by or get in touch.</h2>
+                    <span class="eyebrow" data-i18n="conEyebrow">Visit us</span>
+                    <h2 data-i18n="conTitle">Come by or get in touch.</h2>
                 </div>
             </div>
             <div class="contact-grid">
                 <div class="contact-panel glass-card">
-                    <h3>Contact details</h3>
+                    <h3 data-i18n="conDetails">Contact details</h3>
                     <div class="contact-list">
-                        <div class="contact-item"><strong>Address</strong><span>ул. Гюмурджина 2, гр. Тополовград, България</span></div>
-                        <div class="contact-item"><strong>Phone</strong><span>+359 88 444 916</span></div>
-                        <div class="contact-item"><strong>Email</strong><span><a href="mailto:gmailmnveleva.veleva@gmail.com" style="color: inherit; text-decoration: none;">gmailmnveleva.veleva@gmail.com</a></span></div>
-                        <div class="contact-item"><strong>Hours</strong><span>Mon–Fri: 9:00 – 19:00<br />Saturday: 10:00 – 18:00</span></div>
+                        <div class="contact-item"><strong data-i18n="conAddress">Address</strong><span data-i18n="conAddressVal">ул. Гюмурджина 2, гр. Тополовград, България</span></div>
+                        <div class="contact-item"><strong data-i18n="conPhone">Phone</strong><span>+359 88 444 916</span></div>
+                        <div class="contact-item"><strong data-i18n="conEmail">Email</strong><span><a href="mailto:gmailmnveleva.veleva@gmail.com" style="color: inherit; text-decoration: none;">gmailmnveleva.veleva@gmail.com</a></span></div>
+                        <div class="contact-item"><strong data-i18n="conHours">Hours</strong><span data-i18n="conHoursVal">Mon–Fri: 9:00 – 19:00<br />Saturday: 10:00 – 18:00</span></div>
                     </div>
                 </div>
                 <div class="map-wrap glass-card">
@@ -480,15 +513,15 @@
             <header class="topbar">
                 <a class="brand" href="#" id="galHome">
                     <img src="logo.jpg" alt="Sugar Magic logo" />
-                    <div><h1>Sugar Magic</h1><p>Boutique Desserts</p></div>
+                    <div><h1>Sugar Magic</h1><p data-i18n="brandTag">Boutique Desserts</p></div>
                 </a>
-                <a class="primary-btn" href="#" id="galBack">← Начало</a>
+                <a class="primary-btn" href="#" id="galBack" data-i18n="gBack">← Начало</a>
             </header>
 
             <div class="g-head">
-                <span class="eyebrow">Галерия</span>
-                <h2>Всички наши сладки творения</h2>
-                <p>Натиснете върху снимка, за да я видите по-голяма.</p>
+                <span class="eyebrow" data-i18n="gEyebrow">Галерия</span>
+                <h2 data-i18n="gTitle">Всички наши сладки творения</h2>
+                <p data-i18n="gText">Натиснете върху снимка, за да я видите по-голяма.</p>
             </div>
             <p class="g-status"></p>
             <div class="g-grid"></div>
@@ -516,9 +549,9 @@
 
             function updateStatus() {
                 if (bad.size === TOTAL) {
-                    status.textContent = 'Снимките не се намират. Папката snimki трябва да е до този файл.';
+                    status.textContent = t('gMissing');
                 } else if (loaded + bad.size < TOTAL) {
-                    status.textContent = 'Зареждане… ' + loaded + ' от ' + (TOTAL - bad.size);
+                    status.textContent = t('gLoading') + ' ' + loaded + ' ' + t('gOf') + ' ' + (TOTAL - bad.size);
                 } else {
                     status.textContent = '';
                 }
@@ -583,13 +616,152 @@
             });
             function sync() { location.hash === '#gallery-all' ? openGal() : closeGal(); }
             window.addEventListener('hashchange', sync);
-            sync();
+            document.addEventListener('DOMContentLoaded', sync);
             ['galBack', 'galHome'].forEach(id => document.getElementById(id).addEventListener('click', e => {
                 e.preventDefault();
                 location.hash = '';
                 closeGal();
             }));
         })();
+    </script>
+
+    <script>
+        /* ===== Видео уроци =====
+           За да добавите видео, попълнете "youtube" с ID-то от линка
+           (напр. за https://www.youtube.com/watch?v=abc123 -> 'abc123')
+           или "src" с път до видео файл (напр. 'videos/urok1.mp4').
+           Докато и двете са празни, картата показва "Очаквайте скоро". */
+        const VIDEOS = [
+            { youtube: '', src: '',
+              title: { bg: 'Урок 1: Перфектният блат', en: 'Lesson 1: The perfect sponge' },
+              text: { bg: 'Как да изпечем пухкав и равен блат за всяка торта.', en: 'How to bake a fluffy, even sponge for any cake.' } },
+            { youtube: '', src: '',
+              title: { bg: 'Урок 2: Кремове и пълнежи', en: 'Lesson 2: Creams and fillings' },
+              text: { bg: 'Стабилни кремове, които държат формата си.', en: 'Stable creams that hold their shape.' } },
+            { youtube: '', src: '',
+              title: { bg: 'Урок 3: Декорация', en: 'Lesson 3: Decorating' },
+              text: { bg: 'Шприцоване, цветове и малките детайли, които правят магията.', en: 'Piping, colours and the little details that make the magic.' } }
+        ];
+
+        const I18N = {
+            bg: {
+                pageTitle: 'Sugar Magic • Бутикови десерти',
+                brandTag: 'Бутикови десерти',
+                loader: 'Печем сладост…',
+                navGallery: 'Галерия', navRewards: 'Награди', navVideos: 'Видео уроци', navLearn: 'Научи', navContact: 'Контакти',
+                heroEyebrow: 'Пастелни сладкиши • уютни събирания',
+                heroTitle: 'Сладки малки произведения на изкуството, изпечени с вкус на дом.',
+                heroText: 'От пухкави торти до маслени сладкиши — Sugar Magic носи чара на ръчно направените десерти на всеки празник. Разгледайте галерията и се свържете с нас, за да създадем нещо специално.',
+                heroContact: 'Свържете се с нас', heroGallery: 'Виж галерията',
+                stat1t: 'Свежо всеки ден', stat1d: 'изпечено всяка сутрин',
+                stat2t: 'С много грижа', stat2d: 'ръчно завършени десерти',
+                stat3t: 'За всеки повод', stat3d: 'големи и малки празници',
+                galEyebrow: 'Галерия', galTitle: 'Малки детайли, голям чар.', galOpen: 'Цялата галерия', galMore: 'Виж още..',
+                rewEyebrow: 'Постижения', rewTitle: 'Признания и награди.',
+                revEyebrow: 'Отзиви', revTitle: 'Съседи, приятели и щастливи празници.',
+                rev1: '„Тортата изглеждаше като мечта, а вкусът беше още по-хубав. Всеки детайл беше личен.“', rev1n: '— Мира, Тополовград',
+                rev2: '„Мъфините бяха прекрасни и толкова пресни. Като малък празник в кутия.“', rev2n: '— Райна, София',
+                rev3: '„Поръчахме за семеен брънч и всичко пристигна навреме, красиво опаковано и много вкусно.“', rev3n: '— Николай, Пловдив',
+                vidEyebrow: 'Видео уроци', vidTitle: 'Научи магията стъпка по стъпка.', vidMore: 'Още във Facebook', vidSoon: 'Очаквайте скоро',
+                learnEyebrow: 'Учи • Създавай',
+                learnTitle: 'Искаш да научиш как да правиш магията?',
+                learnText: 'Присъедини се към нашата страница във Facebook и открий как се раждат сладките ни малки произведения на изкуството.',
+                learnBtn: 'Цъкни тук ✨',
+                conEyebrow: 'Посетете ни', conTitle: 'Заповядайте или се свържете с нас.', conDetails: 'Контакти',
+                conAddress: 'Адрес', conAddressVal: 'ул. Гюмурджина 2, гр. Тополовград, България',
+                conPhone: 'Телефон', conEmail: 'Имейл', conHours: 'Работно време',
+                conHoursVal: 'Пон–Пет: 9:00 – 19:00<br />Събота: 10:00 – 18:00',
+                gBack: '← Начало', gEyebrow: 'Галерия', gTitle: 'Всички наши сладки творения',
+                gText: 'Натиснете върху снимка, за да я видите по-голяма.',
+                gMissing: 'Снимките не се намират. Папката snimki трябва да е до този файл.',
+                gLoading: 'Зареждане…', gOf: 'от'
+            },
+            en: {
+                pageTitle: 'Sugar Magic • Boutique Desserts',
+                brandTag: 'Boutique Desserts',
+                loader: 'Baking sweetness…',
+                navGallery: 'Gallery', navRewards: 'Rewards', navVideos: 'Video lessons', navLearn: 'Learn', navContact: 'Contact',
+                heroEyebrow: 'Pastel bakes • cozy gatherings',
+                heroTitle: 'Sweet little works of art, baked to feel like coming home.',
+                heroText: 'From cloud-soft cakes to buttery pastries, Sugar Magic brings the charm of handmade desserts to every celebration. Explore the gallery and get in touch to plan something special.',
+                heroContact: 'Contact us', heroGallery: 'See gallery',
+                stat1t: 'Fresh daily', stat1d: 'specials baked each morning',
+                stat2t: 'Made with care', stat2d: 'hand-finished desserts',
+                stat3t: 'For every occasion', stat3d: 'celebrations big and small',
+                galEyebrow: 'Gallery', galTitle: 'Little details, big charm.', galOpen: 'Open full gallery', galMore: 'See more..',
+                rewEyebrow: 'Achievements', rewTitle: 'Recognitions and rewards.',
+                revEyebrow: 'Reviews', revTitle: 'Neighbors, friends, and happy celebrations.',
+                rev1: '“The cake looked like a dream and tasted even better. Every detail felt personal.”', rev1n: '— Mira, Topolovgrad',
+                rev2: '“The muffin bundle was adorable and so fresh. It felt like a tiny celebration in a box.”', rev2n: '— Raina, Sofia',
+                rev3: '“We ordered for a family brunch and everything arrived on time, beautifully wrapped, and full of flavor.”', rev3n: '— Nikolay, Plovdiv',
+                vidEyebrow: 'Video lessons', vidTitle: 'Learn the magic, step by step.', vidMore: 'More on Facebook', vidSoon: 'Coming soon',
+                learnEyebrow: 'Learn • Create',
+                learnTitle: 'Want to learn how to make the magic?',
+                learnText: 'Join our Facebook page and discover how our sweet little works of art are born.',
+                learnBtn: 'Click here ✨',
+                conEyebrow: 'Visit us', conTitle: 'Come by or get in touch.', conDetails: 'Contact details',
+                conAddress: 'Address', conAddressVal: '2 Gyumyurdzhina St., Topolovgrad, Bulgaria',
+                conPhone: 'Phone', conEmail: 'Email', conHours: 'Hours',
+                conHoursVal: 'Mon–Fri: 9:00 – 19:00<br />Saturday: 10:00 – 18:00',
+                gBack: '← Home', gEyebrow: 'Gallery', gTitle: 'All our sweet creations',
+                gText: 'Tap a photo to see it larger.',
+                gMissing: 'Photos not found. The snimki folder must be next to this file.',
+                gLoading: 'Loading…', gOf: 'of'
+            }
+        };
+
+        let currentLang = 'bg';
+        try { currentLang = localStorage.getItem('sm-lang') || 'bg'; } catch (e) {}
+        if (!I18N[currentLang]) currentLang = 'bg';
+
+        function t(key) { return I18N[currentLang][key] || I18N.bg[key] || key; }
+
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            grid.innerHTML = '';
+            VIDEOS.forEach(v => {
+                const card = document.createElement('article');
+                card.className = 'video-card';
+                const frame = document.createElement('div');
+                frame.className = 'video-frame';
+                if (v.youtube) {
+                    const f = document.createElement('iframe');
+                    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube);
+                    f.title = v.title[currentLang];
+                    f.loading = 'lazy';
+                    f.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    f.allowFullscreen = true;
+                    frame.appendChild(f);
+                } else if (v.src) {
+                    const vid = document.createElement('video');
+                    vid.src = v.src; vid.controls = true; vid.preload = 'metadata';
+                    frame.appendChild(vid);
+                } else {
+                    frame.innerHTML = '<span class="video-soon"></span><span class="video-play" aria-hidden="true">▶</span>';
+                    frame.querySelector('.video-soon').textContent = t('vidSoon');
+                }
+                const body = document.createElement('div');
+                body.className = 'video-body';
+                const h = document.createElement('h3'); h.textContent = v.title[currentLang];
+                const p = document.createElement('p'); p.textContent = v.text[currentLang];
+                body.append(h, p);
+                card.append(frame, body);
+                grid.appendChild(card);
+            });
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            try { localStorage.setItem('sm-lang', lang); } catch (e) {}
+            document.documentElement.lang = lang;
+            document.title = t('pageTitle');
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            renderVideos();
+        }
+
+        document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+        setLang(currentLang);
     </script>
 </body>
 
